@@ -696,29 +696,29 @@ public:
   ImmutableCallSite(CallSite CS) : CallSiteBase(CS.getInstruction()) {}
 };
 
-template <> struct DenseMapInfo<CallSite> {
-  using BaseInfo = DenseMapInfo<decltype(CallSite::I)>;
+// template <> struct DenseMapInfo<CallSite> {
+//   using BaseInfo = DenseMapInfo<decltype(CallSite::I)>;
 
-  static CallSite getEmptyKey() {
-    CallSite CS;
-    CS.I = BaseInfo::getEmptyKey();
-    return CS;
-  }
+//   static CallSite getEmptyKey() {
+//     CallSite CS;
+//     CS.I = BaseInfo::getEmptyKey();
+//     return CS;
+//   }
 
-  static CallSite getTombstoneKey() {
-    CallSite CS;
-    CS.I = BaseInfo::getTombstoneKey();
-    return CS;
-  }
+//   static CallSite getTombstoneKey() {
+//     CallSite CS;
+//     CS.I = BaseInfo::getTombstoneKey();
+//     return CS;
+//   }
 
-  static unsigned getHashValue(const CallSite &CS) {
-    return BaseInfo::getHashValue(CS.I);
-  }
+//   static unsigned getHashValue(const CallSite &CS) {
+//     return BaseInfo::getHashValue(CS.I);
+//   }
 
-  static bool isEqual(const CallSite &LHS, const CallSite &RHS) {
-    return LHS == RHS;
-  }
-};
+//   static bool isEqual(const CallSite &LHS, const CallSite &RHS) {
+//     return LHS == RHS;
+//   }
+// };
 
 } // end namespace llvm
 
